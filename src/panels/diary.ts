@@ -17,6 +17,7 @@ import {
   type IntegrityStatus,
   type IntegritySummary,
 } from '../integrity.ts';
+import { selectRecentEntries } from './recent.ts';
 import './diary.css';
 
 interface DiaryEntry {
@@ -252,19 +253,12 @@ const panel: WebUiPanel = {
 
     function renderEntries(entries: DiaryEntry[], showPrivate: boolean, integrity?: IntegritySummary) {
       entriesList.replaceChildren();
-      const recent = entries.slice(-8).reverse();
       const flagged = new Set(integrity?.ids ?? []);
-      // 不匹配的条目可能不在最近 8 条里；补进来，保证「查看」能跳到。
-      for (const id of flagged) {
-        const entry = entries.find((item) => item.id === id);
-        if (entry && !recent.includes(entry)) recent.push(entry);
-      }
-      if (!recent.length) {
+      const { publicEntries, privateEntries } = selectRecentEntries(entries, [...flagged]);
+      if (!publicEntries.length && (!showPrivate || !privateEntries.length)) {
         entriesList.append(el('span', 'pd-empty', t.noEntries));
         return;
       }
-      const publicEntries = recent.filter((entry) => (entry.shelf || 'public') !== 'private');
-      const privateEntries = recent.filter((entry) => entry.shelf === 'private');
       if (showPrivate) {
         entriesList.append(el('h3', undefined, t.publicBook));
       }

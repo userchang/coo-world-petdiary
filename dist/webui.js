@@ -56,6 +56,41 @@ function shouldAlertIntegrity(previous, next) {
   return previous === "ok" && next === "mismatch";
 }
 
+// src/panels/recent.ts
+var PUBLIC_RECENT_LIMIT = 6;
+var PRIVATE_RECENT_LIMIT = 2;
+function selectRecentEntries(entries, flaggedIds = [], limits = {}) {
+  const publicLimit = Math.max(0, limits.publicLimit ?? PUBLIC_RECENT_LIMIT);
+  const privateLimit = Math.max(0, limits.privateLimit ?? PRIVATE_RECENT_LIMIT);
+  const allPublic = entries.filter((entry) => (entry.shelf || "public") !== "private");
+  const allPrivate = entries.filter((entry) => entry.shelf === "private");
+  const publicEntries = publicLimit > 0 ? allPublic.slice(-publicLimit).reverse() : [];
+  const privateEntries = privateLimit > 0 ? allPrivate.slice(-privateLimit).reverse() : [];
+  const flagged = new Set(flaggedIds);
+  if (flagged.size) {
+    const byId = /* @__PURE__ */ new Map();
+    for (const item of entries) {
+      if (!byId.has(item.id)) byId.set(item.id, item);
+    }
+    const seenPublic = new Set(publicEntries.map((entry) => entry.id));
+    const seenPrivate = new Set(privateEntries.map((entry) => entry.id));
+    for (const id of flagged) {
+      const entry = byId.get(id);
+      if (!entry) continue;
+      if (entry.shelf === "private") {
+        if (!seenPrivate.has(entry.id)) {
+          privateEntries.push(entry);
+          seenPrivate.add(entry.id);
+        }
+      } else if (!seenPublic.has(entry.id)) {
+        publicEntries.push(entry);
+        seenPublic.add(entry.id);
+      }
+    }
+  }
+  return { publicEntries, privateEntries };
+}
+
 // src/panels/diary.ts
 var panel = {
   async mount(ctx) {
@@ -234,18 +269,12 @@ var panel = {
     }
     function renderEntries(entries, showPrivate, integrity) {
       entriesList.replaceChildren();
-      const recent = entries.slice(-8).reverse();
       const flagged = new Set(integrity?.ids ?? []);
-      for (const id of flagged) {
-        const entry = entries.find((item) => item.id === id);
-        if (entry && !recent.includes(entry)) recent.push(entry);
-      }
-      if (!recent.length) {
+      const { publicEntries, privateEntries } = selectRecentEntries(entries, [...flagged]);
+      if (!publicEntries.length && (!showPrivate || !privateEntries.length)) {
         entriesList.append(el("span", "pd-empty", t.noEntries));
         return;
       }
-      const publicEntries = recent.filter((entry) => (entry.shelf || "public") !== "private");
-      const privateEntries = recent.filter((entry) => entry.shelf === "private");
       if (showPrivate) {
         entriesList.append(el("h3", void 0, t.publicBook));
       }
