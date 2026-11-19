@@ -61,7 +61,7 @@
   padding: 10px 12px;
   border: 1px solid var(--pd-line);
   border-radius: 11px;
-  background: rgba(255, 255, 255, .015);
+  background: var(--pd-card);
 }
 .pd-stat .k {
   color: var(--pd-muted);

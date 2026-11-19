@@ -44,7 +44,7 @@
   padding: 10px 12px;
   border: 1px solid var(--pd-line);
   border-radius: 11px;
-  background: rgba(255, 255, 255, .015);
+  background: var(--pd-card);
 }
 .pd-stat .k { color: var(--pd-muted); font-size: 11.5px; }
 .pd-stat .v { margin-top: 2px; font-size: 19px; font-variant-numeric: tabular-nums; }
