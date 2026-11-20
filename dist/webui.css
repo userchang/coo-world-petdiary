@@ -1,18 +1,93 @@
 /* src/panels/diary.css */
 .pd-panel {
+  --pd-bg: #eef7f1;
+  --pd-card: #f6fbf8;
+  --pd-line: #cce5d5;
+  --pd-line-soft: #dcefe3;
+  --pd-text: #163024;
+  --pd-soft: #2e5240;
+  --pd-muted: #5a7d6b;
+  --pd-accent: #00a870;
+  --pd-green: #15803d;
+  --pd-purple: #8b5cf6;
+  --pd-head-bg:
+    linear-gradient(
+      180deg,
+      #f3faf5,
+      #eaf5ee);
+  --pd-section-bg:
+    linear-gradient(
+      180deg,
+      #f5fbf7,
+      #eef7f1);
+  --pd-card-stripe: #74b894;
+  --pd-book-bg: #e3f2e8;
+  --pd-code-bg: rgba(16, 88, 52, .08);
+  --pd-ok-fg: #136c3e;
+  --pd-ok-bg: rgba(21, 128, 61, .10);
+  --pd-ok-border: rgba(21, 128, 61, .28);
+  --pd-muted-bg: rgba(90, 125, 107, .09);
+  --pd-muted-border: rgba(90, 125, 107, .22);
+  --pd-bad-fg: #b42318;
+  --pd-bad-note: #912018;
+  --pd-bad-accent: #d92d20;
+  --pd-bad-bg: rgba(217, 45, 32, .07);
+  --pd-bad-border: rgba(217, 45, 32, .32);
+  --pd-bad-badge-bg: rgba(217, 45, 32, .11);
+  --pd-bad-badge-border: rgba(217, 45, 32, .30);
+  --pd-private-fg: #3b5a49;
+  --pd-private-bg: rgba(59, 90, 73, .10);
+  --pd-private-border: rgba(59, 90, 73, .22);
+  --pd-kind-fg: #0b6b49;
+  --pd-kind-bg: rgba(0, 168, 112, .12);
+  --pd-kind-border: rgba(0, 168, 112, .26);
+  color: var(--pd-text);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+:root[data-color-mode=dark] .pd-panel {
   --pd-bg: #121620;
   --pd-card: #1a202c;
   --pd-line: #273042;
+  --pd-line-soft: #1f2736;
   --pd-text: #e8ebf2;
   --pd-soft: #c3cad8;
   --pd-muted: #8b95a8;
   --pd-accent: #7aa2ff;
   --pd-green: #45c46a;
   --pd-purple: #c084fc;
-  color: var(--pd-text);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  --pd-head-bg:
+    linear-gradient(
+      180deg,
+      rgba(26, 32, 44, .95),
+      rgba(20, 26, 36, .95));
+  --pd-section-bg:
+    linear-gradient(
+      180deg,
+      rgba(26, 32, 44, .9),
+      rgba(24, 30, 40, .9));
+  --pd-card-stripe: #3a4356;
+  --pd-book-bg: #121620;
+  --pd-code-bg: rgba(255, 255, 255, .05);
+  --pd-ok-fg: #7ee59a;
+  --pd-ok-bg: rgba(69, 196, 106, .10);
+  --pd-ok-border: rgba(69, 196, 106, .30);
+  --pd-muted-bg: rgba(154, 164, 182, .08);
+  --pd-muted-border: rgba(154, 164, 182, .20);
+  --pd-bad-fg: #ff9b9b;
+  --pd-bad-note: #ffc9c9;
+  --pd-bad-accent: #ff9b9b;
+  --pd-bad-bg: rgba(255, 155, 155, .08);
+  --pd-bad-border: rgba(255, 155, 155, .45);
+  --pd-bad-badge-bg: rgba(255, 155, 155, .13);
+  --pd-bad-badge-border: rgba(255, 155, 155, .35);
+  --pd-private-fg: #aab3c3;
+  --pd-private-bg: rgba(154, 164, 182, .12);
+  --pd-private-border: rgba(154, 164, 182, .20);
+  --pd-kind-fg: #cfe0ff;
+  --pd-kind-bg: rgba(122, 162, 255, .14);
+  --pd-kind-border: rgba(122, 162, 255, .26);
 }
 .pd-head {
   display: flex;
@@ -23,11 +98,7 @@
   padding: 16px 18px;
   border: 1px solid var(--pd-line);
   border-radius: 14px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(26, 32, 44, .95),
-      rgba(20, 26, 36, .95));
+  background: var(--pd-head-bg);
 }
 .pd-title {
   margin: 0;
@@ -76,11 +147,7 @@
   padding: 14px 16px;
   border: 1px solid var(--pd-line);
   border-radius: 14px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(26, 32, 44, .9),
-      rgba(24, 30, 40, .9));
+  background: var(--pd-section-bg);
 }
 .pd-section h3 {
   margin: 0 0 10px;
@@ -99,25 +166,25 @@
   line-height: 1.6;
 }
 .pd-integrity-line.ok {
-  color: #7ee59a;
-  background: rgba(69, 196, 106, .10);
-  border-color: rgba(69, 196, 106, .30);
+  color: var(--pd-ok-fg);
+  background: var(--pd-ok-bg);
+  border-color: var(--pd-ok-border);
 }
 .pd-integrity-line.muted {
   color: var(--pd-muted);
-  background: rgba(154, 164, 182, .08);
-  border-color: rgba(154, 164, 182, .20);
+  background: var(--pd-muted-bg);
+  border-color: var(--pd-muted-border);
 }
 .pd-integrity-bad {
   padding: 10px 12px;
-  border: 1px solid rgba(255, 155, 155, .45);
-  border-left: 3px solid #ff9b9b;
+  border: 1px solid var(--pd-bad-border);
+  border-left: 3px solid var(--pd-bad-accent);
   border-radius: 10px;
-  background: rgba(255, 155, 155, .08);
+  background: var(--pd-bad-bg);
 }
 .pd-integrity-note {
   margin: 0 0 8px;
-  color: #ffc9c9;
+  color: var(--pd-bad-note);
   font-size: 12.5px;
   line-height: 1.65;
 }
@@ -138,13 +205,13 @@
   color: var(--pd-muted);
 }
 .pd-badge.bad {
-  color: #ff9b9b;
-  background: rgba(255, 155, 155, .13);
-  border-color: rgba(255, 155, 155, .35);
+  color: var(--pd-bad-fg);
+  background: var(--pd-bad-badge-bg);
+  border-color: var(--pd-bad-badge-border);
 }
 .pd-card-flagged {
-  border-left-color: #ff9b9b;
-  box-shadow: inset 0 0 0 1px rgba(255, 155, 155, .28);
+  border-left-color: var(--pd-bad-accent);
+  box-shadow: inset 0 0 0 1px var(--pd-bad-badge-border);
 }
 .pd-flash {
   outline: 2px solid var(--pd-accent);
@@ -160,7 +227,7 @@
   position: relative;
   padding: 12px 14px 11px;
   border: 1px solid var(--pd-line);
-  border-left: 3px solid #3a4356;
+  border-left: 3px solid var(--pd-card-stripe);
   border-radius: 11px;
   background: var(--pd-card);
 }
@@ -183,7 +250,7 @@
   border: 1px solid var(--pd-line);
   border-radius: 6px;
   color: var(--pd-soft);
-  background: #121620;
+  background: var(--pd-book-bg);
   font-size: 11px;
 }
 .pd-badge {
@@ -193,14 +260,14 @@
   font-size: 11px;
 }
 .pd-badge.private {
-  color: #aab3c3;
-  background: rgba(154, 164, 182, .12);
-  border-color: rgba(154, 164, 182, .2);
+  color: var(--pd-private-fg);
+  background: var(--pd-private-bg);
+  border-color: var(--pd-private-border);
 }
 .pd-badge.kind {
-  color: #cfe0ff;
-  background: rgba(122, 162, 255, .14);
-  border-color: rgba(122, 162, 255, .26);
+  color: var(--pd-kind-fg);
+  background: var(--pd-kind-bg);
+  border-color: var(--pd-kind-border);
 }
 .pd-card-title {
   margin: 4px 0 2px;
@@ -246,7 +313,7 @@
   grid-template-columns: 52px 54px 56px minmax(0, 1fr);
   gap: 6px;
   padding: 3px 0;
-  border-top: 1px solid #1f2736;
+  border-top: 1px solid var(--pd-line-soft);
   color: var(--pd-soft);
   font-size: 12px;
 }
@@ -265,12 +332,12 @@
   font-size: 12.5px;
 }
 .pd-msg.bad {
-  color: #ff9b9b;
+  color: var(--pd-bad-fg);
 }
 .pd-code {
   padding: 1px 5px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, .05);
+  background: var(--pd-code-bg);
   font-family:
     ui-monospace,
     SFMono-Regular,
